@@ -46,7 +46,7 @@ class DummyVecEnv(VecEnv):
     def step_wait(self):
         for e in range(self.num_envs):
             if self.buf_dones[e]:
-                obs = self.envs[e].reset()
+                obs, _info = self.envs[e].reset()
                 self.buf_rews[e] = 0.
                 self.buf_dones[e] = False
                 self.buf_infos[e] = {}
@@ -59,7 +59,7 @@ class DummyVecEnv(VecEnv):
 
     def reset(self):
         for e in range(self.num_envs):
-            obs = self.envs[e].reset()
+            obs, _info = self.envs[e].reset()
             self.buf_dones[e] = False
             self._save_obs(e, obs)
         return self._obs_from_buf()
